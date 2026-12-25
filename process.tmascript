@@ -1,0 +1,16 @@
+state.amod = input.mod_in * param.mod_lvl
+state.acar = input.carrier_in * param.carr_lvl
+state.an1 = svf_bandpass(state.amod, 250, param.q, state.af1a, state.af1b)
+state.an2 = svf_bandpass(state.amod, 700, param.q, state.af2a, state.af2b)
+state.an3 = svf_bandpass(state.amod, 2000, param.q, state.af3a, state.af3b)
+state.an4 = svf_bandpass(state.amod, 5000, param.q, state.af4a, state.af4b)
+state.cb1 = svf_bandpass(state.acar, 250, param.q, state.cf1a, state.cf1b)
+state.cb2 = svf_bandpass(state.acar, 700, param.q, state.cf2a, state.cf2b)
+state.cb3 = svf_bandpass(state.acar, 2000, param.q, state.cf3a, state.cf3b)
+state.cb4 = svf_bandpass(state.acar, 5000, param.q, state.cf4a, state.cf4b)
+state.e1 = onepole(abs(state.an1), 0.002, state.e1z)
+state.e2 = onepole(abs(state.an2), 0.002, state.e2z)
+state.e3 = onepole(abs(state.an3), 0.002, state.e3z)
+state.e4 = onepole(abs(state.an4), 0.002, state.e4z)
+state.voc = (state.e1 * state.cb1 + state.e2 * state.cb2 + state.e3 * state.cb3 + state.e4 * state.cb4) * param.sens
+out.audio_out = state.voc * param.vox + state.acar * param.carrier + state.amod * param.mod
